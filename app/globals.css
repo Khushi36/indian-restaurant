@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FDF6EC;
+  --foreground: #2C2C2C;
+  --maroon: #6B1D2A;
+  --saffron: #E8952F;
+  --gold: #D4A843;
+  --cream: #FDF6EC;
+  --spice: #8B2E2E;
+  --cardamom: #2D5A3D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection colors */
+::selection {
+  background-color: rgba(232, 149, 47, 0.3);
+  color: #6B1D2A;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDF6EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A843;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E8952F;
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-maroon {
+    background: linear-gradient(135deg, #6B1D2A 0%, #8B2E2E 100%);
+  }
+
+  .gradient-saffron {
+    background: linear-gradient(135deg, #E8952F 0%, #D4A843 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, #6B1D2A 0%, #8B2E2E 50%, #E8952F 100%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D4A843, #E8952F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Component base styles */
+@layer components {
+  .btn-primary {
+    @apply bg-saffron hover:bg-saffron-500 text-white font-body font-semibold 
+           px-6 py-3 rounded-xl transition-all duration-300 
+           hover:shadow-warm-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-2 border-maroon text-maroon font-body font-semibold
+           px-6 py-3 rounded-xl transition-all duration-300
+           hover:bg-maroon hover:text-cream active:scale-95;
+  }
+
+  .card-warm {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-warm 
+           border border-gold-100 transition-all duration-300
+           hover:shadow-warm-lg;
+  }
+}
